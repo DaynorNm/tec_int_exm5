@@ -1,29 +1,15 @@
-import { TestBed } from '@angular/core/testing';
-import { AppComponent } from './app.component';
+<div class="min-h-screen bg-gray-50 flex flex-col items-center justify-center p-6">
+  <div class="bg-white shadow-lg rounded-xl p-8 max-w-lg text-center border border-gray-200">
+    <h1 class="text-3xl font-extrabold text-blue-700 mb-2">
+      🚀 Sistema de Marketing UAB
+    </h1>
+    <p class="text-gray-600 mb-6">
+      Entorno configurado con Angular, Tailwind CSS e IndexedDB.
+    </p>
+    <div class="inline-block bg-blue-100 text-blue-800 text-sm px-3 py-1 rounded-full font-semibold">
+      Estado: Listo para desarrollar
+    </div>
+  </div>
+</div>
 
-describe('AppComponent', () => {
-  beforeEach(async () => {
-    await TestBed.configureTestingModule({
-      imports: [AppComponent],
-    }).compileComponents();
-  });
-
-  it('should create the app', () => {
-    const fixture = TestBed.createComponent(AppComponent);
-    const app = fixture.componentInstance;
-    expect(app).toBeTruthy();
-  });
-
-  it(`should have the 'sistema-marketing-uab' title`, () => {
-    const fixture = TestBed.createComponent(AppComponent);
-    const app = fixture.componentInstance;
-    expect(app.title).toEqual('sistema-marketing-uab');
-  });
-
-  it('should render title', () => {
-    const fixture = TestBed.createComponent(AppComponent);
-    fixture.detectChanges();
-    const compiled = fixture.nativeElement as HTMLElement;
-    expect(compiled.querySelector('h1')?.textContent).toContain('Hello, sistema-marketing-uab');
-  });
-});
+<router-outlet></router-outlet>

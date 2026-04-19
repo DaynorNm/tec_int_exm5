@@ -1,0 +1,45 @@
+<div class="max-w-6xl mx-auto p-6">
+  <div class="flex justify-between items-center mb-6">
+    <h2 class="text-3xl font-bold text-gray-800">Leads Capturados (Estudiantes)</h2>
+    <a routerLink="/estudiantes/nuevo" class="bg-purple-600 hover:bg-purple-700 text-white font-semibold py-2 px-4 rounded-lg shadow-md transition duration-300">
+      + Registrar Estudiante
+    </a>
+  </div>
+
+  <div class="bg-white rounded-xl shadow-md overflow-hidden border border-gray-200">
+    <table class="min-w-full divide-y divide-gray-200">
+      <thead class="bg-gray-50">
+        <tr>
+          <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Nombre</th>
+          <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Email</th>
+          <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Área de Interés</th>
+          <th class="px-6 py-3 text-left text-xs font-medium text-purple-600 uppercase tracking-wider">Plan de Origen</th>
+          <th class="px-6 py-3 text-center text-xs font-medium text-gray-500 uppercase tracking-wider">Acciones</th>
+        </tr>
+      </thead>
+      <tbody class="bg-white divide-y divide-gray-200">
+
+        <tr *ngIf="estudiantesConPlan.length === 0">
+          <td colspan="5" class="px-6 py-8 text-center text-gray-500">
+            Aún no hay estudiantes registrados en ningún plan.
+          </td>
+        </tr>
+
+        <tr *ngFor="let est of estudiantesConPlan" class="hover:bg-gray-50 transition-colors">
+          <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">{{ est.nombreCompleto }}</td>
+          <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">{{ est.email }}</td>
+          <td class="px-6 py-4 whitespace-nowrap text-sm">
+            <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-blue-100 text-blue-800">
+              {{ est.interes }}
+            </span>
+          </td>
+          <td class="px-6 py-4 whitespace-nowrap text-sm font-semibold text-purple-600">{{ est.nombrePlan }}</td>
+          <td class="px-6 py-4 whitespace-nowrap text-center text-sm font-medium space-x-2">
+            <a [routerLink]="['/estudiantes/editar', est.id]" class="text-indigo-600 hover:text-indigo-900 bg-indigo-50 px-3 py-1 rounded-md">Editar</a>
+            <button (click)="eliminar(est.id)" class="text-red-600 hover:text-red-900 bg-red-50 px-3 py-1 rounded-md">Eliminar</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
