@@ -14,7 +14,7 @@ export const routes: Routes = [
   { path: 'colegios/nuevo', component: ColegioFormComponent },
   { path: 'colegios/editar/:id', component: ColegioFormComponent },
 
-  { path: 'planes', component: PlanListComponent },
+  { path: 'x', component: PlanListComponent },
   { path: 'planes/nuevo', component: PlanFormComponent },
   { path: 'planes/editar/:id', component: PlanFormComponent },
 

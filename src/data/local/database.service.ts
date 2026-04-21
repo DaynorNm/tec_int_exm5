@@ -1,7 +1,6 @@
 import { Injectable } from '@angular/core';
 import Dexie, { Table } from 'dexie';
 
-// Importaciones separadas, mucho más limpio
 import { Colegio } from '../../core/models/colegio.model';
 import { PlanOrientacion } from '../../core/models/plan-orientacion.model';
 import { EstudianteLead } from '../../core/models/estudiante-lead.model';
@@ -17,7 +16,6 @@ export class DatabaseService extends Dexie {
   constructor() {
     super('UAB_Marketing_DB');
 
-    // Mantenemos la lógica de indexación
     this.version(1).stores({
       colegios: '++id, nombre, ciudad',
       planes: '++id, tituloPlan, colegioId',
